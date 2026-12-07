@@ -118,7 +118,8 @@ four panels:
 
 1. Observed versus modelled values
 2. Observed and modelled series
-3. Residuals versus modelled values
+3. Cumulative distribution of bootstrap NSE estimates, with confidence
+   interval limits highlighted
 4. Residual distribution
 
 The plots can be displayed interactively:

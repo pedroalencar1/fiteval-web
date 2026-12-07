@@ -170,8 +170,8 @@ print.fiteval_nse <- function(x, digits = 4, ...) {
   invisible(x)
 }
 
-# Plot the fitted series, one-to-one relationship, residuals, and residual
-# distribution for an object returned by fiteval_nse().
+# Plot the fitted series, one-to-one relationship, NSE cumulative distribution,
+# and residual distribution for an object returned by fiteval_nse().
 plot_fiteval <- function(x,
                          title = "FITEVAL",
                          file = NULL,
@@ -268,18 +268,33 @@ plot_fiteval <- function(x,
     bty = "n"
   )
 
-  # Panel 3: residual pattern can reveal bias or changing error variance.
+  # Panel 3: show the bootstrap NSE distribution and confidence interval.
   graphics::plot(
-    modelled,
-    residuals,
-    xlab = "Modelled values",
-    ylab = "Observed - modelled",
-    main = "Residuals",
-    pch = 21,
-    bg = "grey70",
-    col = "grey20"
+    stats::ecdf(x$boot_nse),
+    xlim = range(c(x$boot_nse, x$ci)),
+    xlab = "NSE",
+    ylab = "Cumulative probability",
+    main = "NSE cumulative distribution",
+    verticals = TRUE,
+    do.points = FALSE,
+    col = "steelblue",
+    lwd = 2
   )
-  graphics::abline(h = 0, lty = 2)
+  ci_colours <- c("darkorange", "firebrick")
+  graphics::abline(v = x$ci, col = ci_colours, lty = 2, lwd = 2)
+  graphics::legend(
+    "bottomright",
+    legend = sprintf(
+      c("Lower %.1f%% CI: %.3f", "Upper %.1f%% CI: %.3f"),
+      100 * x$confidence,
+      x$ci
+    ),
+    col = ci_colours,
+    lty = 2,
+    lwd = 2,
+    bty = "n",
+    cex = 0.8
+  )
 
   # Panel 4: inspect the overall shape and spread of the residuals.
   graphics::hist(
