@@ -28,3 +28,4 @@ fiteval_workspace/
 *_summary.csv
 # Example-run outputs (inputs under examples/ are tracked; outputs are not)
 examples/*.pdf
+examples/*.png

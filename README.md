@@ -38,6 +38,30 @@ For a local single-user launch, use `scripts/run_local.sh` (macOS/Linux) or
 `scripts/run_local.bat` (Windows) — each creates the virtual environment on
 first run, starts waitress and opens the browser.
 
+## Standalone R NSE functions
+
+The dependency-free R implementation is in
+[`R/fiteval.R`](R/fiteval.R). It provides `fiteval_nse()` for the Nash-Sutcliffe
+efficiency and its bootstrap confidence interval, plus `plot_fiteval()` for
+scatter, time-series, residual, and residual-distribution plots.
+
+```r
+source("R/fiteval.R")
+
+observed <- c(1.2, 1.8, 2.1, 2.8, 3.1, 3.7)
+modelled <- c(1.1, 1.9, 2.3, 2.6, 3.4, 3.5)
+
+result <- fiteval_nse(observed, modelled, n_boot = 2000,
+                      confidence = 0.95, seed = 42)
+print(result)
+
+plot_fiteval(result)
+plot_fiteval(result, file = "fiteval_plots.pdf")
+```
+
+See the [Standalone R NSE guide](docs/fiteval_r.md) for setup, function
+arguments, result fields, plotting options, and a complete example.
+
 ### Local launch tips (macOS / Linux)
 
 **Restarting.** `scripts/run_local.sh` refuses to start if port 8050 is

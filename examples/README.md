@@ -29,6 +29,7 @@ reference and the summary-table layout.
 
 | File | Role |
 |------|------|
+| `fiteval_example.R` | standalone R example: loads the FITEVAL R functions, evaluates synthetic observations, prints the result, and writes plots |
 | `fitevalconfig.txt` | example configuration (12-line desktop format) for the `--config` flag — defaults: NSE, class limits `0.65/0.80/0.90`, block bootstrap, 20 000 resamples, 100 dpi |
 | `multi_run_test.txt` | the batch list — 14 rows, one per line: `datafile [norep] label ; option` |
 | `data_ex1.in`, `data_ex2.in`, `data_ex3.in`, `data_ex0.in` | deterministic runs (option `0`) — good fit, outlier, repeated-values (`norep`), acceptable fit |
